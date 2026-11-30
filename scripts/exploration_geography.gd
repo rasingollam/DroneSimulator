@@ -9,7 +9,8 @@ const SITES := [
  ["Landslide pass",Vector2(-2050,-2100),"Exposed scarps, scree fans, uprooted pines and boulders"],
  ["Mine camp",Vector2(-2050,460),"A branching mine passage, abandoned equipment and ruins"],
  ["Dam overlook",Vector2(2150,-1710),"Reservoir, spillway, hydro station and downstream gorge"],
- ["Ridge station",Vector2(800,-2600),"Cable cars, lookout towers and the summit-to-lake line"]
+ ["Ridge station",Vector2(800,-2600),"Cable cars, lookout towers and the summit-to-lake line"],
+ ["Forgotten District",Vector2(2300,2200),"Abandoned city: towers, mall atrium, skybridge and highway"]
 ]
 const MINE := [Vector2(-2050,540),Vector2(-2050,660),Vector2(-1980,740),Vector2(-1860,740)]
 static func shore_x(z: float) -> float:
@@ -27,6 +28,8 @@ static func segment_distance(p: Vector2,a: Vector2,b: Vector2) -> float:
 static func height(x: float,z: float,base: float) -> float:
  var p := Vector2(x,z)
  var h := base
+ var city:=maxf(absf(x-2300),absf(z-2200))
+ h=lerpf(90,h,smoothstep(720,850,city))
  if x < -2150 and z>300 and z<2500:
   var coast := lerpf(5,maxf(base,70),smoothstep(shore_x(z)-80,shore_x(z)+180,x))
   h=lerpf(h,coast,smoothstep(300,650,z)*(1-smoothstep(2200,2500,z)))
