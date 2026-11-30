@@ -9,6 +9,7 @@ var chunks := {}
 var queue: Array[Vector2i] = []
 var last_position := Vector3.INF
 var launch_index := 0
+var city: Node3D
 var frontier: Node3D
 var landmark_root: Node3D
 var overview: Texture2D
@@ -47,6 +48,10 @@ func build(world: Node3D) -> void:
 	frontier.set_script(load("res://scripts/exploration_scenery.gd"))
 	add_child(frontier)
 	frontier.build(field,self)
+	city=Node3D.new()
+	city.set_script(load("res://scripts/forgotten_district.gd"))
+	add_child(city)
+	city.build(field,self)
 	make_overview()
 	# Coarse vertices are reusable; arbitrary sample caches must stay bounded.
 	topology.cache.clear()

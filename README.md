@@ -2,7 +2,6 @@
 
 **A physics-based drone simulator in Godot, with an Android phone as your touch radio.**
 
-[![Checks](https://github.com/rasingollam/DroneSimulator/actions/workflows/checks.yml/badge.svg)](https://github.com/rasingollam/DroneSimulator/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Godot 4.5.1](https://img.shields.io/badge/Godot-4.5.1-478cbf)](https://godotengine.org/)
 
@@ -258,9 +257,9 @@ Install **Python 3**, **Godot 4.5.1** and a **JDK** for the Java tests. No Pytho
 python tests/run_checks.py --godot /path/to/godot
 ```
 
-The runner checks project import, gravity/hover/attitude behavior, ground stability, matching terrain edges/manifold geometry, mountain launch/portal collision, district/circuit collision, lesson scoring and persistence, keyboard integration, the real UDP receiver, control math, haptic detection, asset/APK checksums and restricted APK transfer. GitHub Actions runs the same checks. Physical Android input and vibration require manual validation.
+The runner checks project import, gravity/hover/attitude behavior, ground stability, matching terrain edges/manifold geometry, mountain launch/portal collision, district/circuit collision, lesson scoring and persistence, keyboard integration, the real UDP receiver, control math, haptic detection, asset/APK checksums and restricted APK transfer. Physical Android input and vibration require manual validation.
 
-The exact Java sender also has corrupted-packet, socket-error, short-gap and sustained-loss tests, plus an end-to-end test against an isolated Godot process. Supply `--json-jar /path/to/json-20240303.jar` to include them locally; CI downloads this test-only runtime with a pinned SHA-256 checksum. The APK uses Android's built-in JSON implementation and has no extra runtime dependency.
+The exact Java sender also has corrupted-packet, socket-error, short-gap and sustained-loss tests, plus an end-to-end test against an isolated Godot process. Supply `--json-jar /path/to/json-20240303.jar` to include them locally. This is a test-only runtime. The APK uses Android's built-in JSON implementation and has no extra runtime dependency.
 
 The Android app is plain Java, with no external app libraries or Gradle dependencies. Build on Windows using **OpenJDK 17**, **SDK platform 35** and **build-tools 35.0.1**:
 
@@ -288,3 +287,7 @@ dev/                     Optional checksum-verified scenery download helper
 Issues and focused pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). For vulnerabilities, see [SECURITY.md](SECURITY.md). See [CHANGELOG.md](CHANGELOG.md) for changes.
 
 Code and generated geometry are licensed under the **[MIT License](LICENSE)**. The included source models, photographs and HDRI are CC0; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and `assets/sources.json`. Godot, Android tools and Java are separate dependencies with their own licenses and are not redistributed here.
+
+## Forgotten District
+
+F6 now includes Forgotten District on the third page: a connected 1.5 km square abandoned-city blockout in the eastern world. It has 74 buildings, a 180 m landmark, open mechanical floors, a mall atrium, skybridge, construction frames, warehouses and a damaged elevated highway. Existing aircraft physics are retained. The supplied pack contains design references rather than finished art; this implementation uses reusable procedural Godot geometry and the bundled materials. Further art detailing remains possible.
